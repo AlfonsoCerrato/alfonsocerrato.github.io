@@ -57,9 +57,7 @@
     })
 
     /* Stagger index for skill pills */
-    document.querySelectorAll('.tags').forEach(function (list) {
-        list.querySelectorAll('.tag').forEach(function (tag, i) { tag.style.setProperty('--i', i) })
-    })
+    document.querySelectorAll('.tags .tag').forEach(function (tag, i) { tag.style.setProperty('--i', i) })
 
     /* Scroll reveal */
     var reveals = document.querySelectorAll('.reveal')
