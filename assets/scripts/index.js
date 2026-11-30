@@ -43,6 +43,19 @@
         }, { passive: true })
     }
 
+    /* Time in a current role. The HTML carries a static value as a fallback;
+       this keeps it current. Months are counted inclusively, like the static
+       durations on past roles (start month through this month). */
+    document.querySelectorAll('[data-since]').forEach(function (el) {
+        var start = el.getAttribute('data-since').split('-')
+        var now = new Date()
+        var months = (now.getFullYear() - Number(start[0])) * 12 + (now.getMonth() + 1 - Number(start[1])) + 1
+        if (!(months >= 1)) return
+        var y = Math.floor(months / 12)
+        var m = months % 12
+        el.textContent = [y ? y + ' y' : '', m ? m + ' m' : ''].filter(Boolean).join(' ')
+    })
+
     /* Stagger index for skill pills */
     document.querySelectorAll('.tags').forEach(function (list) {
         list.querySelectorAll('.tag').forEach(function (tag, i) { tag.style.setProperty('--i', i) })

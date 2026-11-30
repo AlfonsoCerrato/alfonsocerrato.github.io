@@ -301,6 +301,61 @@ section {
 
 .item .description p + p { margin-top: var(--space-3); }
 
+/* ───────── Several roles at one company ─────────
+   The card carries the company and its total span; each role hangs off a
+   small vertical timeline, current role marked with the accent. */
+.stints {
+    list-style: none;
+    margin-top: var(--space-4);
+}
+
+.stint {
+    position: relative;
+    padding: 0 0 var(--space-6) var(--space-6);
+}
+
+.stint:last-child { padding-bottom: 0; }
+
+.stint::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    opacity: 0.55;
+}
+
+.stint::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1.35rem;
+    bottom: -0.45rem;
+    width: 1px;
+    background: var(--line);
+}
+
+.stint:last-child::after { display: none; }
+
+.stint.current::before {
+    background: var(--accent);
+    opacity: 1;
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.stint-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    color: var(--text);
+}
+
+.stint .details { margin-top: 0; }
+.stint .details .dur { white-space: nowrap; }
+
 /* ───────── Collapsible detail (mobile only) ─────────
    The markup ships with `open`, so without JS everything is visible. index.js
    closes these below 640px; from 640px up they are always open and the toggle
