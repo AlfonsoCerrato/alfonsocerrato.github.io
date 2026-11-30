@@ -94,6 +94,34 @@
         sections.forEach(function (s) { if (s) navIo.observe(s) })
     }
 
+    /* Collapsible detail: closed on phones, always open elsewhere and in print.
+       The content is in the HTML either way, so crawlers and no-JS visitors see it. */
+    var folds = document.querySelectorAll('.fold')
+    var phone = window.matchMedia('(max-width: 639px)')
+    function setFolds(open) { folds.forEach(function (f) { f.open = open }) }
+    function armFolds() { requestAnimationFrame(function () { root.classList.add('folds-ready') }) }
+    setFolds(!phone.matches)
+    armFolds() /* enable the open/close animation only after the initial state is set */
+    phone.addEventListener('change', function (e) { setFolds(!e.matches) })
+    window.addEventListener('beforeprint', function () {
+        root.classList.remove('folds-ready') /* no animation while printing */
+        setFolds(true)
+    })
+    window.addEventListener('afterprint', function () {
+        setFolds(!phone.matches)
+        armFolds()
+    })
+
+    /* Open the fold that contains a hash target */
+    function openForHash() {
+        var id = decodeURIComponent(location.hash.slice(1))
+        var target = id && document.getElementById(id)
+        var fold = target && target.closest('.fold')
+        if (fold) fold.open = true
+    }
+    window.addEventListener('hashchange', openForHash)
+    openForHash()
+
     /* Show the mobile section bar once the intro block has scrolled away */
     var side = document.querySelector('.side')
     if ('IntersectionObserver' in window && side) {
