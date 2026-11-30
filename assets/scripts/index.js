@@ -1,37 +1,104 @@
-(function() {
-	function initParticles() {
-		particlesJS.load('particles', 'particles.json')
-	}
+(function () {
+    var root = document.documentElement
+    root.classList.remove('no-js')
 
-	function initWOW() {
-		new WOW().init();
-	}
+    /* Theme toggle (persisted, falls back to system preference) */
+    var toggles = document.querySelectorAll('.theme-toggle')
+    try {
+        var saved = localStorage.getItem('theme')
+        if (saved) root.setAttribute('data-theme', saved)
+    } catch (e) {}
 
-	/** Fix vh unit issue on mobile browsers where the unit doesn't work properly */
-	function setParticlesHeight() {
-		const particlesContainer = document.getElementById('particles')
+    function currentTheme() {
+        return root.getAttribute('data-theme') ||
+            (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+    }
 
-		if (particlesContainer.style.height !== (window.innerHeight - 10 + 'px')) {
-			particlesContainer.style.height = window.innerHeight - 10 + 'px'
-		}
-	}
+    function syncToggleLabel() {
+        var label = currentTheme() === 'light' ? 'Switch to dark theme' : 'Switch to light theme'
+        toggles.forEach(function (t) { t.setAttribute('aria-label', label) })
+    }
+    syncToggleLabel()
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', syncToggleLabel)
 
-	function onResize() {
-		setParticlesHeight()
-	}
+    toggles.forEach(function (t) {
+        t.addEventListener('click', function () {
+            var next = currentTheme() === 'light' ? 'dark' : 'light'
+            function apply() {
+                root.setAttribute('data-theme', next)
+                try { localStorage.setItem('theme', next) } catch (e) {}
+                syncToggleLabel()
+            }
+            var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            if (document.startViewTransition && !calm) document.startViewTransition(apply)
+            else apply()
+        })
+    })
 
-	function onContentLoaded() {
-		setParticlesHeight()
-		initParticles()
-		initWOW()
-	}
+    /* Pointer spotlight */
+    if (window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('pointermove', function (e) {
+            root.style.setProperty('--mx', e.clientX + 'px')
+            root.style.setProperty('--my', e.clientY + 'px')
+        }, { passive: true })
+    }
 
-	window.addEventListener('resize', onResize)
-	document.addEventListener('DOMContentLoaded', onContentLoaded)
-	document.querySelector('.arrow').addEventListener('click', function() {
-		window.scrollTo({
-			top: window.innerHeight,
-			behavior: 'smooth'
-		});
-	})
+    /* Stagger index for skill pills */
+    document.querySelectorAll('.tags').forEach(function (list) {
+        list.querySelectorAll('.tag').forEach(function (tag, i) { tag.style.setProperty('--i', i) })
+    })
+
+    /* Scroll reveal */
+    var reveals = document.querySelectorAll('.reveal')
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in')
+                    io.unobserve(entry.target)
+                }
+            })
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' })
+        reveals.forEach(function (el) { io.observe(el) })
+    } else {
+        reveals.forEach(function (el) { el.classList.add('in') })
+    }
+
+    /* Active nav link on scroll */
+    var links = document.querySelectorAll('.nav a, .topbar-links a')
+    var sections = Array.prototype.map.call(document.querySelectorAll('.nav a'), function (a) {
+        return document.querySelector(a.getAttribute('href'))
+    })
+    var topbar = document.getElementById('topbar')
+    var topbarLinks = topbar.querySelector('.topbar-links')
+    if ('IntersectionObserver' in window) {
+        var navIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    links.forEach(function (a) {
+                        var on = a.getAttribute('href') === '#' + entry.target.id
+                        a.classList.toggle('active', on)
+                        if (on) {
+                            a.setAttribute('aria-current', 'true')
+                            if (topbarLinks.contains(a)) {
+                                topbarLinks.scrollTo({
+                                    left: a.offsetLeft - (topbarLinks.clientWidth - a.offsetWidth) / 2,
+                                    behavior: 'smooth'
+                                })
+                            }
+                        } else a.removeAttribute('aria-current')
+                    })
+                }
+            })
+        }, { rootMargin: '-40% 0px -55% 0px' })
+        sections.forEach(function (s) { if (s) navIo.observe(s) })
+    }
+
+    /* Show the mobile section bar once the intro block has scrolled away */
+    var side = document.querySelector('.side')
+    if ('IntersectionObserver' in window && side) {
+        new IntersectionObserver(function (entries) {
+            topbar.classList.toggle('show', !entries[0].isIntersecting)
+        }).observe(side)
+    }
 })()

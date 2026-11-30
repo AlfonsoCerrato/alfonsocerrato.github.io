@@ -1,22 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <title>Alfonso Cerrato | Resume</title>
+        <title>Alfonso Cerrato — Senior Frontend Engineer | Madrid</title>
 
         <meta name="author" content="Alfonso Cerrato">
-        <meta name="description" content="Alfonso Cerrato - Resume - Frontend Web Engineer - HTML, CSS/SCSS, Javascript, ReactJS, NextJS">
+        <meta name="description" content="Alfonso Cerrato is a Senior Frontend Engineer in Madrid, Spain, building React and TypeScript products with a focus on experimentation, growth and accessibility. Currently at Typeform.">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
         <meta name="google-site-verification" content="LCsCcGse1M-Ffn4WIGl_Rxid5WQT_pQldVw88qhxT8s" />
         <meta name="msapplication-TileColor" content="#6BCCEF">
         <meta name="msapplication-TileImage" content="/assets/images/favicons/ms-icon-144x144.png">
-        <meta name="theme-color" content="#6BCCEF">
+        <meta name="theme-color" content="#101a24">
 
-        <meta property="og:title" content="Alfonso Cerrato | Resume" />
-        <meta property="og:description" content="Alfonso Cerrato Resume - Front-end Engineer" />
-        <meta property="og:image" content="https://raw.githubusercontent.com/AlfonsoCerrato/alfonsocerrato.github.io/master/assets/images/og-image.png" />
+        <link rel="canonical" href="https://alfonsocerrato.com/">
 
+        <meta property="og:type" content="profile">
+        <meta property="og:site_name" content="Alfonso Cerrato">
+        <meta property="og:url" content="https://alfonsocerrato.com/">
+        <meta property="og:title" content="Alfonso Cerrato — Senior Frontend Engineer | Madrid">
+        <meta property="og:description" content="Alfonso Cerrato is a Senior Frontend Engineer in Madrid, Spain, building React and TypeScript products with a focus on experimentation, growth and accessibility. Currently at Typeform.">
+        <meta property="og:image" content="https://alfonsocerrato.com/assets/images/og-image.png">
+        <meta property="og:image:alt" content="Alfonso Cerrato, Senior Frontend Engineer">
+        <meta property="profile:first_name" content="Alfonso">
+        <meta property="profile:last_name" content="Cerrato">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Alfonso Cerrato — Senior Frontend Engineer | Madrid">
+        <meta name="twitter:description" content="Alfonso Cerrato is a Senior Frontend Engineer in Madrid, Spain, building React and TypeScript products with a focus on experimentation, growth and accessibility. Currently at Typeform.">
+        <meta name="twitter:image" content="https://alfonsocerrato.com/assets/images/og-image.png">
+
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            "mainEntity": {
+                "@type": "Person",
+                "@id": "https://alfonsocerrato.com/#person",
+                "name": "Alfonso Cerrato",
+                "url": "https://alfonsocerrato.com/",
+                "image": "https://alfonsocerrato.com/assets/images/me.webp",
+                "jobTitle": "Senior Frontend Engineer",
+                "worksFor": { "@type": "Organization", "name": "Typeform", "url": "https://www.typeform.com/" },
+                "homeLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" } },
+                "knowsAbout": ["React", "TypeScript", "JavaScript", "Next.js", "A/B testing", "Experimentation", "Growth engineering", "Web accessibility", "Design systems", "Frontend engineering"],
+                "knowsLanguage": ["it", "en", "es"],
+                "sameAs": [
+                    "https://github.com/AlfonsoCerrato",
+                    "https://www.linkedin.com/in/alfonso-cerrato-9aa950112/"
+                ]
+            }
+        }
+        </script>
+
+        <link rel="preload" as="image" href="assets/images/me.webp" type="image/webp">
         <link rel="manifest" href="/manifest.json">
         <link rel="shortcut icon" href="assets/images/favicons/favicon.ico" type="image/x-icon" />
         <link rel="apple-touch-icon" sizes="57x57" href="assets/images/favicons/apple-icon-57x57.png">
@@ -33,38 +69,62 @@
         <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicons/favicon-96x96.png">
         <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png">
 
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Text+Me+One">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+        <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="./assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="./assets/styles/main.css">
         <link rel="stylesheet" href="./assets/styles/home.css">
     </head>
     <body>
-        <header>
-            <div id="particles"></div>
-            <div class="content">
-                <div class="image animated fadeIn">
-                    <img alt="Alfonso Cerrato" src="assets/images/me.webp">
-                </div>
-                <h1>
-                    <span class="name animated fadeInLeft">
-                        ALFONSO CERRATO
-                    </span>
-                    <span class="job-title animated fadeInRight">
-                        Senior Frontend Engineer
-                    </span>
-                </h1>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="progress" aria-hidden="true"></div>
+        <nav class="topbar" id="topbar" aria-label="Section shortcuts">
+            <div class="topbar-links">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
             </div>
-            <div class="arrow">
-                <i class="fas fa-long-arrow-alt-down fa-2x"></i>
-            </div>
-        </header>
-        <main>
-            <section>
-                <div class="heading wow fadeIn">
-                    &lt; About /&gt;
+            <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20V2z"/><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+        </nav>
+        <div class="layout">
+            <aside class="side">
+                <img class="avatar" alt="Alfonso Cerrato" src="assets/images/me.webp" width="112" height="112" fetchpriority="high">
+                <h1>Alfonso Cerrato</h1>
+                <p class="role">Senior Frontend Engineer</p>
+                <p class="tagline">Building high-quality digital products, driven by experimentation and data.</p>
+                <p class="status">Madrid, Spain</p>
+
+                <nav class="nav" aria-label="Sections">
+                    <a href="#about" class="active" aria-current="true">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#education">Education</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+
+                <div class="side-foot">
+                    <a class="icon-btn" href="https://github.com/AlfonsoCerrato" target="_blank" rel="me noopener" aria-label="GitHub (opens in new tab)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                    </a>
+                    <a class="icon-btn" href="https://www.linkedin.com/in/alfonso-cerrato-9aa950112/" target="_blank" rel="me noopener" aria-label="LinkedIn (opens in new tab)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                    </a>
+                    <a class="icon-btn" href="mailto:alfonsocerrato.dev@gmail.com" aria-label="E-mail">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.5L12 11.9 19.8 6H4.2zM20 7.9l-7.4 5.6a1 1 0 0 1-1.2 0L4 7.9V18h16V7.9z"/></svg>
+                    </a>
+                    <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20V2z"/><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                    </button>
                 </div>
-                <div class="content">
-                    <div class="intro wow fadeInUp">
+            </aside>
+
+            <main id="main">
+                <section id="about">
+                    <h2 class="section-title reveal">About</h2>
+                    <div class="prose reveal">
                         <p>
                             I’m a frontend web engineer focused on building high-quality digital products that deliver meaningful results. I specialize in enhancing user experiences and driving measurable business impact through experimentation, A/B testing, and data-driven decision-making.
                         </p>
@@ -75,374 +135,227 @@
                             I enjoy diving deep into product details, refining every interaction to create value for both users and the business.
                         </p>
                     </div>
-                </div>
-            </section>
-            <section>
-                <div class="heading wow fadeIn">
-                    &lt; Employment History /&gt;
-                </div>
-                <div class="content">
-                    <div class="item wow fadeInLeft">
-                        <div class="title">
-                            Senior Frontend Engineer
+                </section>
+
+                <section id="experience">
+                    <h2 class="section-title reveal">Experience</h2>
+
+                    <ol class="timeline">
+<li class="item reveal">
+                        <div class="period">March 2022 — Present</div>
+                        <div>
+                            <h3 class="title">Senior Frontend Engineer</h3>
+                            <div class="details"><a href="https://www.typeform.com/" target="_blank" rel="external nofollow noopener">Typeform<span class="sr-only"> (opens in new tab)</span></a><span class="sep"></span>Madrid, Spain</div>
+                            <div class="description">
+                                <p>
+                                    Frontend engineer at Typeform, working in <strong>React</strong>/<strong>TypeScript</strong> on the monetization and growth surfaces of the product.
+                                    Started on the Subscriptions team, owning the checkout, plan selection and billing flows. I led initiatives from discovery through rollout.
+                                    I became the go-to person for experimentation, tracking specs and analytics dashboards, running <strong>A/B tests</strong> on conversion and churn,
+                                    and I championed accessibility across pricing and plan management.
+                                    Now on the <a href="https://www.typeform.com/research-flow" target="_blank" rel="external nofollow noopener">Research Flow<span class="sr-only"> (opens in new tab)</span></a> PLG team, a product trio with PM and design. I also help the team adopt AI evals tooling and mentor teammates.
+                                </p>
+                            </div>
                         </div>
-                        <div class="details">
-                            <i class="fas fa-briefcase"></i>
-                            <a href="https://www.typeform.com/" target="_blank" rel="external nofollow">Typeform</a>
-                            <i class="fas fa-map-marker-alt"></i>
-                            Barcelona, Spain
+                    </li>
+
+                    <li class="item reveal">
+                        <div class="period">July 2020 — February 2022<span class="dur">1 y 9 m</span></div>
+                        <div>
+                            <h3 class="title">Frontend Engineer</h3>
+                            <div class="details"><a href="https://www.typeform.com/" target="_blank" rel="external nofollow noopener">Typeform<span class="sr-only"> (opens in new tab)</span></a><span class="sep"></span>Barcelona, Spain</div>
+                            <div class="description">
+                                <p>
+                                    Frontend engineer on Typeform’s Site team working across www.typeform.com and shared UI libraries.
+                                    Led the move to server‑side rendered, zero‑flicker experimentation and SEO‑focused performance,
+                                    built tooling to streamline A/B testing, and developed the custom Help Center theme—improving Web Vitals,
+                                    experiment velocity, and consistency across all public properties.
+                                </p>
+                            </div>
                         </div>
-                        <div class="period">
-                            March 2022
-                            <i class="fas fa-long-arrow-alt-right"></i>
-                            Present
+                    </li>
+
+                    <li class="item reveal">
+                        <div class="period">June 2019 — May 2020<span class="dur">1 y</span></div>
+                        <div>
+                            <h3 class="title">React Native Developer</h3>
+                            <div class="details"><a href="https://www.promoqui.it/" target="_blank" rel="external nofollow noopener">PromoQui S.p.A.<span class="sr-only"> (opens in new tab)</span></a><span class="sep"></span>Naples, Italy</div>
+                            <div class="description">
+                                <p>
+                                    Mobile hybrid technologies analysis.
+                                    Creation from scratch of the existing native PromoQui app
+                                    with <strong>React Native</strong>. Setup of the navigation system and API
+                                    services layer based on <strong>GraphQL</strong> (Apollo Client).
+                                    Type-checking with <strong>TypeScript</strong>.
+                                    State management with <strong>Redux</strong>, <strong>Redux-Saga</strong>, and <strong>Reselect</strong>.
+                                </p>
+                            </div>
                         </div>
-                        <div class="description">
-                            <p>
-                                Frontend engineer on Typeform’s Subscriptions team, owning the subscription and checkout UI in React/TypeScript.
-                                Drove experiments and UX improvements across plan selection, billing flows, and in-product messaging to lift conversion and reduce churn,
-                                while championing accessibility for pricing and plan management experiences.
-                            </p>
+                    </li>
+
+                    <li class="item reveal">
+                        <div class="period">July 2017 — May 2020<span class="dur">2 y 11 m</span></div>
+                        <div>
+                            <h3 class="title">Front-end Web Developer</h3>
+                            <div class="details"><a href="https://www.promoqui.it/" target="_blank" rel="external nofollow noopener">PromoQui S.p.A.<span class="sr-only"> (opens in new tab)</span></a><span class="sep"></span>Naples, Italy</div>
+                            <div class="description">
+                                <p>
+                                    Analysis, refactoring and development from scratch of <strong>React</strong> components,
+                                    as well as developing new features and views as micro apps; state management with <strong>React Hooks</strong> and
+                                    <strong>Context API</strong>.
+                                </p>
+                                <p>
+                                    Components stylization via <strong>SCSS</strong> modules using the <strong>BEM methodology</strong>.
+                                </p>
+                                <p>
+                                    Introduced <strong>Webpack</strong> for the assets bundling process making optimizations
+                                    like scripts minification, styles auto-prefixing and eventual polyfill scripts injection based on browsers target.
+                                </p>
+                                <p>
+                                    Multi-environment deploys script development that uploads on Amazon S3 front-end bundles;
+                                    integrated it into the Webpack build process.
+                                </p>
+                                <p>
+                                    Management and integration of advertising slots as well as for analytical tracking events.
+                                </p>
+                                <p>
+                                    Legacy layouts and views maintenance and bug-fixing developed with the <strong>Slim template engine</strong>.
+                                </p>
+                            </div>
                         </div>
+                    </li>
+
+                    <li class="item reveal">
+                        <div class="period">February 2016 — December 2016<span class="dur">11 m</span></div>
+                        <div>
+                            <h3 class="title">Web Application Developer</h3>
+                            <div class="details"><a href="https://www.sawsystem.it/" target="_blank" rel="external nofollow noopener">Sawsystem<span class="sr-only"> (opens in new tab)</span></a><span class="sep"></span>Sarno, Italy</div>
+                            <div class="description">
+                                <p>
+                                    I contributed to the development of web applications based on <strong>AngularJS</strong>,
+                                    dealing with the Front-end development and some subsystems of the Back-end of the CMS/App
+                                    builder Webdoit. Usage of <strong>jQuery</strong> components and stylization with
+                                    <strong>Bootstrap</strong> and custom <strong>CSS</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+                    </ol>
+                </section>
+
+                <section id="education">
+                    <h2 class="section-title reveal">Education &amp; Certifications</h2>
+
+                    <ol class="timeline">
+<li class="item reveal">
+                        <div class="period">May 2026</div>
+                        <div>
+                            <h3 class="title">Claude Code in Action</h3>
+                            <div class="details"><a href="https://www.anthropic.com/" target="_blank" rel="external nofollow noopener">Anthropic<span class="sr-only"> (opens in new tab)</span></a><span class="sep"></span>Online<span class="sep"></span><a href="https://verify.skilljar.com/c/37tzd3hgnahw" target="_blank" rel="external nofollow noopener">See credentials<span class="sr-only"> for Claude Code in Action</span><span class="sr-only"> (opens in new tab)</span></a></div>
+                            <div class="description">
+                                <p>Integrating <strong>Claude Code</strong> into the development workflow: giving it context, extending it with custom commands, <strong>MCP</strong> servers and GitHub integration, and using it for real-world coding tasks.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="item reveal">
+                        <div class="period">May 2026</div>
+                        <div>
+                            <h3 class="title">AI Fluency: Framework &amp; Foundations</h3>
+                            <div class="details"><a href="https://www.anthropic.com/" target="_blank" rel="external nofollow noopener">Anthropic<span class="sr-only"> (opens in new tab)</span></a><span class="sep"></span>Online<span class="sep"></span><a href="https://verify.skilljar.com/c/ga5b7yj52ses" target="_blank" rel="external nofollow noopener">See credentials<span class="sr-only"> for AI Fluency: Framework &amp; Foundations</span><span class="sr-only"> (opens in new tab)</span></a></div>
+                            <div class="description">
+                                <p>Framework for working with AI effectively, ethically and safely, built around the <strong>4D</strong> competencies: Delegation, Description, Discernment and Diligence.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="item reveal">
+                        <div class="period">April 2026</div>
+                        <div>
+                            <h3 class="title">Claude 101</h3>
+                            <div class="details"><a href="https://www.anthropic.com/" target="_blank" rel="external nofollow noopener">Anthropic<span class="sr-only"> (opens in new tab)</span></a><span class="sep"></span>Online<span class="sep"></span><a href="https://verify.skilljar.com/c/655e3vzvwu98" target="_blank" rel="external nofollow noopener">See credentials<span class="sr-only"> for Claude 101</span><span class="sr-only"> (opens in new tab)</span></a></div>
+                            <div class="description">
+                                <p>Introduction to <strong>Claude</strong> and how to use it day to day: core capabilities, prompting, and applying it to everyday work.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="item reveal">
+                        <div class="period">January 2019</div>
+                        <div>
+                            <h3 class="title">JavaScript Algorithms and Data Structures</h3>
+                            <div class="details"><a href="https://www.freecodecamp.com" target="_blank" rel="external nofollow noopener">freeCodeCamp<span class="sr-only"> (opens in new tab)</span></a><span class="sep"></span>Online<span class="sep"></span><a href="https://www.freecodecamp.org/certification/alfonsocerrato/javascript-algorithms-and-data-structures" target="_blank" rel="external nofollow noopener">See credentials<span class="sr-only"> for JavaScript Algorithms and Data Structures</span><span class="sr-only"> (opens in new tab)</span></a></div>
+                            <div class="description">
+                                <p>ES6, data structures, debugging, regular expression, algorithm scripting, OOP, functional programming.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="item reveal">
+                        <div class="period">January 2017 — January 2018</div>
+                        <div>
+                            <h3 class="title">Front-end Web Development</h3>
+                            <div class="details"><a href="https://www.freecodecamp.com" target="_blank" rel="external nofollow noopener">freeCodeCamp<span class="sr-only"> (opens in new tab)</span></a><span class="sep"></span>Online<span class="sep"></span><a href="https://www.freecodecamp.org/certification/alfonsocerrato/legacy-front-end" target="_blank" rel="external nofollow noopener">See credentials<span class="sr-only"> for Front-end Web Development</span><span class="sr-only"> (opens in new tab)</span></a></div>
+                            <div class="description">
+                                <p>
+                                    Learning of Web Development technologies like <strong>HTML5</strong>, <strong>CSS3</strong>,
+                                    <strong>JavaScript</strong>, <strong>SCSS</strong>, <strong>jQuery</strong> and
+                                    concepts like <strong>Responsive Design</strong>. Applied those skills on projects visible
+                                    on my <a href="https://codepen.io/alfonso-cerrato" target="_blank" rel="external nofollow noopener">CodePen profile<span class="sr-only"> (opens in new tab)</span></a>.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="item reveal">
+                        <div class="period">2006 — 2011</div>
+                        <div>
+                            <h3 class="title">Secondary School Diploma in IT</h3>
+                            <div class="details">I.T.I. E. Fermi<span class="sep"></span>Sarno</div>
+                            <div class="description">
+                                <p>
+                                    Technical high school diploma with a specialization in <strong>computer science</strong>. Built the foundations in <strong>programming</strong>, <strong>databases</strong> and <strong>networks</strong> that led me into web development.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+                    </ol>
+                </section>
+
+                <section id="skills">
+                    <h2 class="section-title reveal">Skills</h2>
+                    <div class="reveal">
+                        <ul class="tags">
+                            <li class="tag">HTML</li>
+                            <li class="tag">CSS/SCSS</li>
+                            <li class="tag">JavaScript</li>
+                            <li class="tag">TypeScript</li>
+                            <li class="tag">React</li>
+                            <li class="tag">Next.js</li>
+                            <li class="tag">styled-components</li>
+                            <li class="tag">Design systems</li>
+                            <li class="tag">Accessibility</li>
+                            <li class="tag">A/B testing</li>
+                            <li class="tag">Growth Engineering</li>
+                        </ul>
                     </div>
-                    <div class="item wow fadeInLeft">
-                        <div class="title">
-                            Frontend Engineer
-                        </div>
-                        <div class="details">
-                            <i class="fas fa-briefcase"></i>
-                            <a href="https://www.typeform.com/" target="_blank" rel="external nofollow">Typeform</a>
-                            <i class="fas fa-map-marker-alt"></i>
-                            Barcelona, Spain
-                        </div>
-                        <div class="period">
-                            July 2020
-                            <i class="fas fa-long-arrow-alt-right"></i>
-                            February 2022
-                            &bull; 1 y 9 m
-                        </div>
-                        <div class="description">
-                            <p>
-                                Frontend engineer on Typeform’s Site team working across www.typeform.com and shared UI libraries.
-                                Led the move to server‑side rendered, zero‑flicker experimentation and SEO‑focused performance,
-                                built tooling like to streamline A/B testing, and developed the custom Help Center theme—improving Web Vitals,
-                                experiment velocity, and consistency across all public properties.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="item wow fadeInLeft">
-                        <div class="title">
-                            React Native Developer
-                        </div>
-                        <div class="details">
-                            <i class="fas fa-briefcase"></i>
-                            <a href="https://www.promoqui.it/" target="_blank" rel="external nofollow">PromoQui S.p.A.</a>
-                            <i class="fas fa-map-marker-alt"></i>
-                            Naples, Italy
-                        </div>
-                        <div class="period">
-                            June 2019
-                            <i class="fas fa-long-arrow-alt-right"></i>
-                            May 2020
-                            &bull; 1 y
-                        </div>
-                        <div class="description">
-                            <p>
-                                Mobile hybrid technologies analysis.
-                                Creation from scratch of the existing native PromoQui app
-                                with <strong>React Native</strong>. Setup of the navigation system and API
-                                services layer based on <strong>GraphQL</strong> (Apollo Client).
-                                Type-checking with <strong>TypeScript</strong>.
-                                State management with <strong>Redux</strong>, <strong>Redux-Saga</strong>, and <strong>Reselect</strong>.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="item wow fadeInLeft" data-wow-delay="0.25s">
-                        <div class="title">
-                            Front-end Web Developer
-                        </div>
-                        <div class="details">
-                            <i class="fas fa-briefcase"></i>
-                            <a href="https://www.promoqui.it/" target="_blank" rel="external nofollow">PromoQui S.p.A.</a>
-                            <i class="fas fa-map-marker-alt"></i>
-                            Naples, Italy
-                        </div>
-                        <div class="period">
-                            July 2017
-                            <i class="fas fa-long-arrow-alt-right"></i>
-                            May 2020
-                            &bull; 2 y 11 m
-                        </div>
-                        <div class="description">
-                            <p>
-                                Analysis, refactoring and development from scratch of <strong>React</strong> components,
-                                as well as developing new features and views as micro apps; state management with <strong>React Hooks</strong> and
-                                <strong>Context API</strong>.
-                            </p>
-                            <p>
-                                Components stylization via <strong>SCSS</strong> modules using the <strong>BEM methodology</strong>.
-                            </p>
-                            <p>
-                                Introduced <strong>Webpack</strong> for the assets bundling process making optimizations
-                                like scripts minification, styles auto-prefixing and eventual polyfill scripts injection based on browsers target.
-                            </p>
-                            <p>
-                                Multi-environment deploys script development that uploads on Amazon S3 front-end bundles;
-                                integrated it into the Webpack build process.
-                            </p>
-                            <p>
-                                Management and integration of advertising slots as well as for analytical tracking events.
-                            </p>
-                            <p>
-                                Legacy layouts and views maintenance and bug-fixing developed with the <strong>Slim template engine</strong>.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="item wow fadeInLeft" data-wow-delay="0.5s">
-                        <div class="title">
-                            Web Application Developer
-                        </div>
-                        <div class="details">
-                            <i class="fas fa-briefcase"></i>
-                            <a href="https://www.sawsystem.it/" target="_blank" rel="external nofollow">Sawsystem</a>
-                            <i class="fas fa-map-marker-alt"></i>
-                            Sarno, Italy
-                        </div>
-                        <div class="period">
-                            February 2016
-                            <i class="fas fa-long-arrow-alt-right"></i>
-                            December 2016
-                            &bull; 11 m
-                        </div>
-                        <div class="description">
-                            <p>
-                                I contributed to the development of web applications based on <strong>AngularJS</strong>,
-                                dealing with the Front-end development and some subsystems of the Back-end of the CMS/App
-                                builder Webdoit. Usage of <strong>jQuery</strong> components and stylization with
-                                <strong>Bootstrap</strong> and custom <strong>CSS</strong>.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section>
-                <div class="heading wow fadeIn">
-                    &lt; Education /&gt;
-                </div>
-                <div class="content">
-                    <div class="item wow fadeInLeft">
-                        <div class="title">
-                            Front-end Web Development
-                        </div>
-                        <div class="details">
-                            <i class="fas fa-graduation-cap"></i>
-                            <a href="https://www.freecodecamp.com" target="_blank" rel="external nofollow">freeCodeCamp</a>
-                            <i class="fas fa-map-marker-alt"></i>
-                            Online
-                            <i class="fas fa-id-card"></i>
-                            <a href="https://www.freecodecamp.org/certification/alfonsocerrato/legacy-front-end" target="_blank" rel="external nofollow">See credentials</a>
-                        </div>
-                        <div class="period">
-                            January 2017
-                            <i class="fas fa-long-arrow-alt-right"></i>
-                            January 2018
-                        </div>
-                        <div class="description">
-                            <p>
-                                Learning of Web Development technologies like <strong>HTML5</strong>, <strong>CSS3</strong>,
-                                <strong>JavaScript</strong>, <strong>SCSS</strong>, <strong>jQuery</strong> and
-                                concepts like <strong>Responsive Design</strong>. Applied those skills on projects visible
-                                on my <a href="https://codepen.io/alfonso-cerrato" target="_blank" rel="external nofollow">CodePen profile</a>.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="item wow fadeInLeft" data-wow-delay="0.25s">
-                        <div class="title">
-                            Secondary School Diploma in IT
-                        </div>
-                        <div class="details">
-                            <i class="fas fa-graduation-cap"></i>
-                            I.T.I. E. Fermi
-                            <i class="fas fa-map-marker-alt"></i>
-                            Sarno
-                        </div>
-                        <div class="period">
-                            2006
-                            <i class="fas fa-long-arrow-alt-right"></i>
-                            2011
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section>
-                <div class="heading wow fadeIn">
-                    &lt; Certifications /&gt;
-                </div>
-                <div class="content">
-                    <div class="item wow fadeInUp">
-                        <div class="title">
-                            JavaScript Algorithms and Data Structures
-                        </div>
-                        <div class="details">
-                            <i class="fas fa-graduation-cap"></i>
-                            <a href="https://www.freecodecamp.com" target="_blank" rel="external nofollow">freeCodeCamp</a>
-                            <i class="fas fa-map-marker-alt"></i>
-                            Online
-                            <i class="fas fa-id-card"></i>
-                            <a href="https://www.freecodecamp.org/certification/alfonsocerrato/javascript-algorithms-and-data-structures" target="_blank" rel="external nofollow">See credentials</a>
-                        </div>
-                        <div class="period">
-                            January 2019
-                        </div>
-                        <div class="description">
-                            ES6, data structures, debugging, regular expression, algorithm scripting, OOP, functional programming.
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section>
-                <div class="heading wow fadeIn">
-                    &lt; Main Technical Skills /&gt;
-                </div>
-                <div class="content">
-                    <div class="tags">
-                        <span class="tag wow fadeInLeft">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            HTML
-                        </span>
-                        <span class="tag wow fadeInUp" data-wow-delay="0.05s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            CSS/SCSS
-                        </span>
-                        <span class="tag wow fadeInRight" data-wow-delay="0.1s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            Javascript
-                        </span>
-                        <span class="tag wow fadeInUp" data-wow-delay="0.2s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            ReactJS
-                        </span>
-                        <span class="tag wow fadeInRight" data-wow-delay="0.25s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            NextJS
-                        </span>
-                        <span class="tag wow fadeInLeft" data-wow-delay="0.3s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            styled-components
-                        </span>
-                        <span class="tag wow fadeInLeft" data-wow-delay="0.3s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            A/B testing
-                        </span>
-                        <span class="tag wow fadeInLeft" data-wow-delay="0.3s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            Growth Engineering
-                        </span>
-                    </div>
-                </div>
-            </section>
-            <section>
-                <div class="heading wow fadeIn">
-                    &lt; Soft Skills /&gt;
-                </div>
-                <div class="content">
-                    <div class="tags">
-                        <span class="tag wow fadeInLeft">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            Curiosity
-                        </span>
-                        <span class="tag wow fadeInUp" data-wow-delay="0.05s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            Team work
-                        </span>
-                        <span class="tag wow fadeInRight" data-wow-delay="0.1s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            Knowledge sharing
-                        </span>
-                        <span class="tag wow fadeInLeft" data-wow-delay="0.15s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            Adaptability
-                        </span>
-                        <span class="tag wow fadeInUp" data-wow-delay="0.2s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            Attention to detail
-                        </span>
-                        <span class="tag wow fadeInRight" data-wow-delay="0.25s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            Problem solving
-                        </span>
-                        <span class="tag wow fadeInLeft" data-wow-delay="0.3s">
-                            <i class="fas fa-puzzle-piece fa-fw"></i>
-                            Innovative
-                        </span>
-                    </div>
-                </div>
-            </section>
-            <section>
-                <div class="heading wow fadeIn">
-                    &lt; Personal info /&gt;
-                </div>
-                <div class="content">
-                    <div class="info">
-                        <p class="wow fadeInLeft">
-                            <i class="fas fa-map-marker-alt fa-fw"></i>
-                            Madrid, Spain
-                        </p>
-                        <p class="wow fadeInRight">
-                            <i class="fas fa-mars fa-fw"></i>
-                            01/06/1992
-                        </p>
-                        <p class="wow fadeInRight">
-                            <i class="far fa-paper-plane fa-fw"></i>
-                            <a href="mailto:alfonsocerrato.dev@gmail.com">E-mail</a>
-                        </p>
-                        <p class="wow fadeInRight">
-                            <i class="fab fa-github fa-fw"></i>
-                            <a href="https://github.com/AlfonsoCerrato" target="_blank" rel="external nofollow">GitHub</a>
-                        </p>
-                        <p class="wow fadeInLeft">
-                            <i class="fab fa-linkedin fa-fw"></i>
-                            <a href="https://www.linkedin.com/in/alfonso-cerrato-9aa950112/" target="_blank" rel="external nofollow">LinkedIn</a>
-                        </p>
-                    </div>
-                </div>
-            </section>
-            <section>
-                <div class="heading wow fadeIn">
-                    &lt; Languages /&gt;
-                </div>
-                <div class="content">
-                    <div class="two-columns">
-                        <div class="left wow fadeInLeft">
-                            <strong>Native language</strong>
-                        </div>
-                        <div class="right wow fadeInRight">
-                            Italian
-                        </div>
-                    </div>
-                    <div class="two-columns">
-                        <div class="left wow fadeInLeft">
-                            <strong>Other languages</strong>
-                        </div>
-                        <div class="right wow fadeInRight">
-                            English (professional working proficiency)
-                        </div>
-                    </div>
-                    <div class="two-columns">
-                        <div class="left wow fadeInLeft"></div>
-                        <div class="right wow fadeInRight">
-                            Spanish (limited working proficiency)
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
+                </section>
+
+                <section id="contact">
+                    <h2 class="section-title reveal">Contact &amp; Languages</h2>
+                    <dl class="kv reveal">
+                        <dt>Location</dt><dd>Madrid, Spain</dd>
+                        <dt>E-mail</dt><dd><a href="mailto:alfonsocerrato.dev@gmail.com">alfonsocerrato.dev@gmail.com</a></dd>
+                        <dt>GitHub</dt><dd><a href="https://github.com/AlfonsoCerrato" target="_blank" rel="me noopener">AlfonsoCerrato<span class="sr-only"> (opens in new tab)</span></a></dd>
+                        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/alfonso-cerrato-9aa950112/" target="_blank" rel="me noopener">alfonso-cerrato<span class="sr-only"> (opens in new tab)</span></a></dd>
+                        <dt>Native language</dt><dd>Italian</dd>
+                        <dt>Other languages</dt><dd>English <span class="level">(professional working proficiency)</span><br>Spanish <span class="level">(professional working proficiency)</span></dd>
+                    </dl>
+                </section>
+            </main>
+        </div>
         <footer>
             © 2026 Alfonso Cerrato · <a href="/privacy-policy.html">Privacy Policy</a>
         </footer>
-        <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.js" defer></script>
-        <script src="https://kit.fontawesome.com/63cb4132ba.js" crossorigin="anonymous"></script>
         <script src="./assets/scripts/index.js"></script>
     </body>
 </html>
