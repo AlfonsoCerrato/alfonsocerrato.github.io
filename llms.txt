@@ -1,0 +1,13 @@
+# Alfonso Cerrato
+
+> Senior Frontend Engineer based in Madrid, Spain. Works at Typeform building React and TypeScript products, with a focus on experimentation (A/B testing), growth engineering and accessibility.
+
+## Main page
+- [Resume and experience](https://alfonsocerrato.com/): about, employment history, education and certifications, skills, contact
+
+## Profiles
+- [GitHub](https://github.com/AlfonsoCerrato)
+- [LinkedIn](https://www.linkedin.com/in/alfonso-cerrato-9aa950112/)
+
+## Optional
+- [Privacy policy](https://alfonsocerrato.com/privacy-policy.html)
