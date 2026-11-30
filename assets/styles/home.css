@@ -231,7 +231,15 @@ section {
     font-size: var(--text-lg);
 }
 
-.prose p + p { margin-top: var(--space-4); }
+.prose p + p,
+.prose .fold > p { margin-top: var(--space-4); }
+
+/* Tighter reading rhythm on phones */
+@media (max-width: 639px) {
+    .prose p { font-size: var(--text-base); }
+    section { margin-bottom: var(--space-9); }
+    .section-title { margin-bottom: var(--space-5); }
+}
 
 /* ───────── Timeline items ───────── */
 .item {
@@ -293,6 +301,75 @@ section {
 
 .item .description p + p { margin-top: var(--space-3); }
 
+/* ───────── Collapsible detail (mobile only) ─────────
+   The markup ships with `open`, so without JS everything is visible. index.js
+   closes these below 640px; from 640px up they are always open and the toggle
+   is hidden. */
+.fold > summary {
+    display: none;
+}
+
+@media (max-width: 639px) {
+    .fold > summary {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        min-height: var(--target-min);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: var(--track-snug);
+        text-transform: uppercase;
+        color: var(--accent);
+        cursor: pointer;
+        list-style: none;
+        background: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .fold > summary::-webkit-details-marker { display: none; }
+
+    .fold > summary::before {
+        content: "";
+        width: 0.45rem;
+        height: 0.45rem;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-2px) rotate(-45deg);
+        transition: transform var(--dur-fast);
+    }
+
+    .fold[open] > summary::before {
+        transform: translateY(-2px) rotate(45deg);
+    }
+
+    .item .fold .description { margin-top: var(--space-1); }
+    .prose .fold > p:first-of-type { margin-top: var(--space-1); }
+
+    /* Smooth open/close where ::details-content is supported (Chromium for now);
+       elsewhere the fold simply snaps. `.folds-ready` is set by index.js after
+       the initial state is applied, so nothing animates on page load. */
+    @supports selector(::details-content) {
+        .folds-ready .fold { interpolate-size: allow-keywords; }
+
+        .folds-ready .fold::details-content {
+            block-size: 0;
+            opacity: 0;
+            overflow: clip;
+            transition:
+                block-size var(--dur-base) var(--ease),
+                opacity var(--dur-base) var(--ease),
+                content-visibility var(--dur-base) allow-discrete;
+        }
+
+        .folds-ready .fold[open]::details-content {
+            block-size: auto;
+            opacity: 1;
+        }
+    }
+}
+
 /* ───────── Tags ───────── */
 .tags {
     display: flex;
@@ -346,6 +423,17 @@ section {
 }
 
 .kv dd { color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+
+/* Phones: label above value so long values (the e-mail) get the full width */
+@media (max-width: 639px) {
+    .kv {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    .kv dt { padding-top: 0; }
+    .kv dd { margin-bottom: var(--space-4); }
+    .kv dd:last-child { margin-bottom: 0; }
+}
 
 .kv .level {
     font-size: 0.8em;
